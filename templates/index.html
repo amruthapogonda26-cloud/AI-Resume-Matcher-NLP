@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Matcher</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #4338ca;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 18px 0 10px;
+        }
+
+        input[type="file"], textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .note {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #3730a3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>AI Resume Matcher</h1>
+
+        <p class="subtitle">
+            Upload your resume and compare it with a job description.
+        </p>
+
+        <form action="/match" method="POST" enctype="multipart/form-data">
+
+            <label>Upload Your Resume (PDF or DOCX)</label>
+
+            <input
+                type="file"
+                name="resume_file"
+                accept=".pdf,.docx"
+            >
+
+            <p class="note">
+                Supported formats: PDF and DOCX
+            </p>
+
+            <label>Or Paste Your Resume</label>
+
+            <textarea
+                name="resume"
+                rows="7"
+                placeholder="Paste your complete resume here..."
+            ></textarea>
+
+            <label>Paste Job Description</label>
+
+            <textarea
+                name="job_description"
+                rows="7"
+                placeholder="Paste the job description here..."
+                required
+            ></textarea>
+
+            <button type="submit">Check Resume Match</button>
+
+        </form>
+
+    </div>
+</body>
+</html>
