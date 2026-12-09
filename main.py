@@ -10,7 +10,7 @@ app = Flask(__name__)
 
 @app.route('/')
 def home():
-    return render_template('index.html')
+    return render_template('index.html', score=None, feedback=None)
 
 
 def get_match_meaning(score):
@@ -106,10 +106,11 @@ def match():
 
     feedback = get_match_meaning(rounded_score)
 
-    return f"""
-    <h2>Match Percentage: {rounded_score}%</h2>
-    <p>{feedback}</p>
-    """
+    return render_template(
+        'index.html',
+        score=rounded_score,
+        feedback=feedback
+    )
 
 
 if __name__ == '__main__':

@@ -1,4 +1,5 @@
-Flask
+flask
 scikit-learn
 pypdf
 python-docx
+gunicorn
